@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: {{DOCKER_CONTAINER_NAME}}
+    ports:
+      - "{{DOCKER_PORT}}:80"
+    environment:
+      - VITE_API_BASE_URL={{API_BASE_URL}}
+      - VITE_WS_URL={{WS_URL}}
+      - VITE_ENV={{ENVIRONMENT}}
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
